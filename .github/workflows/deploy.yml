@@ -29,10 +29,11 @@ jobs:
       - name: Install dependencies
         run: |
           if [ -f package-lock.json ]; then
-            npm ci --no-audit --no-fund
+            npm ci --legacy-peer-deps --no-audit --no-fund
           else
-            npm install --no-audit --no-fund
+            npm install --legacy-peer-deps --no-audit --no-fund
           fi
+          node -e "require.resolve('react-is')" 2>/dev/null || npm install --no-save --legacy-peer-deps --no-audit --no-fund react-is
 
       - name: Build production bundle
         env:
